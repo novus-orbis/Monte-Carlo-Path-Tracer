@@ -14,3 +14,15 @@ target_include_directories(PathTracer
     INTERFACE
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src>
 )
+
+include(CTest)
+
+if (BUILD_TESTING)
+    add_executable(CornellBox
+        example_scenes/cornell_box.cpp
+    )
+
+    target_link_libraries(CornellBox PRIVATE PathTracer)
+
+    add_test(NAME CornellBoxExample COMMAND CornellBoxExample)
+endif()
