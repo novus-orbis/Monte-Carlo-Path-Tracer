@@ -1,8 +1,3 @@
-#include "camera.hpp"
-#include "material.hpp"
-#include "quad.hpp"
-#include "world.hpp"
-
 #include "path_tracer.hpp"
 
 int main() {
