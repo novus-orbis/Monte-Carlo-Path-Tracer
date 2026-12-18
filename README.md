@@ -53,4 +53,4 @@ int main() {
 }
 ```
 ### Expected Output
-![Example Scene Render](example_renders/example_scene.png)
+![Example Scene Render](example_renders/example_code.png)
