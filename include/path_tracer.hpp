@@ -113,12 +113,13 @@ inline RenderBuffer render(const Camera& camera, const World& world, const Rende
     auto ray_contribution = [](const Ray& ray, const World& world, int depth) {
         Ray current_ray = ray;
         Color throughput = Color(1.0F);
-        Color radiance = world.get_background_color();
+        Color radiance = Color(0.0F);
 
         for (int i = 0; i < depth; ++i) {
             RayCollision collision;
 
             if (!world.collide(current_ray, Interval(0.001F, std::numeric_limits<float>::infinity()), collision)) {
+                radiance += throughput * world.get_background_color();
                 break;
             }
 
@@ -141,12 +142,12 @@ inline RenderBuffer render(const Camera& camera, const World& world, const Rende
     RenderBuffer buffer = RenderBuffer(camera.get_width(), camera.get_height());
 
     for (std::size_t y = 0; y < buffer.get_height(); ++y) {
-        for (std::size_t x = 0; x < buffer.get_height(); ++x) {
+        for (std::size_t x = 0; x < buffer.get_width(); ++x) {
             Color color;
             
             for (int i = 0; i < parameters.samples; ++i) {
                 Ray ray = camera.ray_at_pixel(x, y, parameters.filter_width);
-                color += ray_contribution(ray, world, 4);
+                color += ray_contribution(ray, world, parameters.ray_depth);
             }
 
             buffer.set_color_at(x, y, color / parameters.samples);
