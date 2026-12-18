@@ -4,17 +4,17 @@ The path tracer is a library that uses code to make scenes to render. Scenes are
 classes provided by the main header. This renderer uses a right handed Z-up Cartesian coordinate system for positioning objects.
 
 # Features
-## Configurable Camera
+### Configurable Camera
 - Origin
 - Rotation
 - Focal Length
 - Sensor Width
 - Render Dimensions
-## Scene Primitives
+### Scene Primitives
 - Sphere
 - Triangle (CCW wound)
 - Quadrilateral (coplanar only)
-## Materials
+### Materials
 - Lambertian Diffuse
 - Emissive (light)
 - Metallic
