@@ -52,3 +52,5 @@ int main() {
     buffer.write_ppm("render.ppm");
 }
 ```
+### Expected Output
+![Example Scene Render](example_renders/example_scene.png)
