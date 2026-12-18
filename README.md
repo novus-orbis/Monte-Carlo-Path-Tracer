@@ -7,8 +7,8 @@ classes provided by the main header. This renderer uses a right handed Z-up Cart
 ### Configurable Camera
 - Origin
 - Rotation
-- Focal Length
-- Sensor Width
+- Focal Length (in mm)
+- Sensor Width (in mm)
 - Render Dimensions
 ### Scene Primitives
 - Sphere
@@ -19,7 +19,36 @@ classes provided by the main header. This renderer uses a right handed Z-up Cart
 - Emissive (light)
 - Metallic
 - Glass
-### Saving Renders
+### Rendering
+- Render with sample count, max ray depth, and anti-aliasing filter width
 - Save renders in the Netpbm format as .ppm or pfm
 
 # Example Scene Code
+```cpp
+#include <path_tracer.hpp>
+
+int main() {
+    Diffuse red = Diffuse(Color(1.0F, 0.0F, 0.0F));
+    Diffuse green = Diffuse(Color(0.0F, 1.0F, 0.0F));
+    Diffuse blue = Diffuse(Color(0.0F, 0.0F, 1.0F));
+    Diffuse gray = Diffuse(Color(0.5F, 0.5F, 0.5F));
+    Metallic metal = Metallic(Color(1.0F, 0.6795F, 0.0F), 0.2F);
+
+    auto world = World(Color(0.2423F, 0.6172F, 0.8308F));
+    world.add(std::make_unique<Sphere>(Vec3(-0.4F, 0.4F, 0.25F), 0.25F, &red));
+    world.add(std::make_unique<Sphere>(Vec3(0.0F, 0.0F, 0.25F), 0.25F, &green));
+    world.add(std::make_unique<Sphere>(Vec3(0.4F, 0.4F, 0.25F), 0.25F, &blue));
+    world.add(std::make_unique<Sphere>(Vec3(0.0F, 1.1F, 0.5F), 0.5F, &metal));
+    world.add(std::make_unique<Quad>(
+        Vec3(-100.0F, -100.0F, 0.0F),
+        Vec3(100.0F, -100.0F, 0.0F),
+        Vec3(100.0F, 100.0F, 0.0F),
+        Vec3(-100.0F, 100.0F, 0.0F), 
+        &gray
+    ));
+
+    auto camera = Camera(Vec3(0.0F, -1.61081F, 1.36116F), Vec3(65.0F, 0.0F, 0.0F), 512, 512, 50.0F);
+    RenderBuffer buffer = render(camera, world, RenderParameters(16));
+    buffer.write_ppm("render.ppm");
+}
+```
