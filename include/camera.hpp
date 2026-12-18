@@ -27,7 +27,7 @@ public:
     }
 
     float get_height() const noexcept {
-        return width;
+        return height;
     }
 
 private:
