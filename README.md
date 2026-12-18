@@ -25,6 +25,7 @@ classes provided by the main header. This renderer uses a right handed Z-up Cart
 
 # Example Scene Code
 ```cpp
+#include <memory>
 #include <path_tracer.hpp>
 
 int main() {
