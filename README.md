@@ -19,3 +19,7 @@ classes provided by the main header. This renderer uses a right handed Z-up Cart
 - Emissive (light)
 - Metallic
 - Glass
+### Saving Renders
+- Save renders in the Netpbm format as .ppm or pfm
+
+# Example Scene Code
