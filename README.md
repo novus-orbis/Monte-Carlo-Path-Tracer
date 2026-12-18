@@ -21,7 +21,7 @@ classes provided by the main header. This renderer uses a right handed Z-up Cart
 - Glass
 ### Rendering
 - Render with sample count, max ray depth, and anti-aliasing filter width
-- Save renders in the Netpbm format as .ppm or pfm
+- Save renders in the Netpbm format as .ppm or .pfm
 
 # Example Scene Code
 ```cpp
