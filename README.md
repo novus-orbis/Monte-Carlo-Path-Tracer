@@ -54,3 +54,7 @@ int main() {
 ```
 ### Expected Output
 ![Example Scene Render](example_renders/example_code.png)
+
+# Cornell Box Example Render
+The Cornell box rendered with my path tracer based on the original data provided by Cornell.\
+![Cornell Box Render](example_renders/cornell_box.png)
