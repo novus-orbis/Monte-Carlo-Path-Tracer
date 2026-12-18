@@ -18,11 +18,11 @@ target_include_directories(PathTracer
 include(CTest)
 
 if (BUILD_TESTING)
-    add_executable(CornellBox
+    add_executable(ExampleScenes
         example_scenes/cornell_box.cpp
     )
 
-    target_link_libraries(CornellBox PRIVATE PathTracer)
+    target_link_libraries(ExampleScenes PRIVATE PathTracer)
 
-    add_test(NAME CornellBoxExample COMMAND CornellBoxExample)
+    add_test(NAME ExampleScenes COMMAND ExampleScenes)
 endif()
