@@ -13,7 +13,7 @@ classes provided by the main header. This renderer uses a right handed Z-up Cart
 ### Scene Primitives
 - Sphere
 - Triangle (CCW wound)
-- Quadrilateral (coplanar only)
+- Quad (coplanar only, expects 4 points in perimeter order)
 ### Materials
 - Lambertian Diffuse
 - Emissive (light)
