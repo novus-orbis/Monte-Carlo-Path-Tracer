@@ -49,7 +49,8 @@ int main() {
     ));
 
     auto camera = Camera(Vec3(0.0F, -1.61081F, 1.36116F), Vec3(65.0F, 0.0F, 0.0F), 512, 512, 50.0F);
-    RenderBuffer buffer = render(camera, world, RenderParameters(16));
+    RenderParameters parameters = {.samples = 16};
+    RenderBuffer buffer = render(camera, world, parameters);
     buffer.write_ppm("render.ppm");
 }
 ```
@@ -59,3 +60,7 @@ int main() {
 # Cornell Box Example Render
 The Cornell box rendered with my path tracer based on the original data provided by Cornell.\
 ![Cornell Box Render](example_renders/cornell_box.png)
+
+# Glass Bubble Example Render
+The the red and blue spheres are viewed through a glass bubble 30 mm thick\
+![Cornell Box Render](example_renders/glass_bubble.png)
