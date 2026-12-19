@@ -57,10 +57,10 @@ int main() {
 ### Expected Output
 ![Example Scene Render](example_renders/example_code.png)
 
-# Cornell Box Example Render
+# Example Renders
+### Cornell Box
 The Cornell box rendered with my path tracer based on the original data provided by Cornell.\
 ![Cornell Box Render](example_renders/cornell_box.png)
-
-# Glass Bubble Example Render
-The the red and blue spheres are viewed through a glass bubble 30 mm thick\
+### Glass Bubble
+The the red and blue spheres are viewed through a 30 mm thick glass bubble.\
 ![Cornell Box Render](example_renders/glass_bubble.png)
