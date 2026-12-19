@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.15)
 
-project(PathTracer CXX)
+project(PathTracer LANGUAGES CXX)
 
 add_library(PathTracer INTERFACE)
 
