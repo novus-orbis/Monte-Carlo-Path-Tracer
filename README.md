@@ -1,7 +1,7 @@
 # Monte Carlo Path Tracer
 A basic path tracer written in C++. I wrote this as a demonstration of what I've learned from the literature I've read about 3D graphics.
 The path tracer is a library that uses code to make scenes to render. Scenes are be built, configured, and rendered via the functions and
-classes provided by the main header. This renderer uses a right handed Z-up Cartesian coordinate system for positioning objects.
+classes provided by `path_tracer.hpp`. This renderer uses a right handed Z-up Cartesian coordinate system for positioning objects.
 
 # Features
 ### Configurable Camera
@@ -16,9 +16,17 @@ classes provided by the main header. This renderer uses a right handed Z-up Cart
 - Quad (coplanar only, expects 4 points in perimeter order)
 ### Materials
 - Lambertian Diffuse
-- Emissive (light)
+    - Simulates ideal rough surfaces with not specular reflection
+    - Adjustable reflection color
+- Emissive
+    - Simulates surfaces that emit light
+    - Adjustable emission color
 - Metallic
+    - Simulates surfaces that only reflect (i.e. metals)
+    - Adjustable reflection color and roughness
 - Glass
+    - Simulates materials that transmit and refract light
+    - Adjustable transmission color and material refractive index
 ### Rendering
 - Render with sample count, max ray depth, and anti-aliasing filter width
 - Save renders in the Netpbm format as .ppm or .pfm
