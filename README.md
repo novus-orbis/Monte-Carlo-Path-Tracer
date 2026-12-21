@@ -16,7 +16,7 @@ classes provided by `path_tracer.hpp`. This renderer uses a right handed Z-up Ca
 - Quad (coplanar only, expects 4 points in perimeter order)
 ### Materials
 - Lambertian Diffuse
-    - Simulates ideal rough surfaces with not specular reflection
+    - Simulates ideal rough surfaces without specular reflections
     - Adjustable reflection color
 - Emissive
     - Simulates surfaces that emit light
